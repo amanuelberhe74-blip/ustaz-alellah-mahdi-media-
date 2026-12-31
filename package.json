@@ -1,0 +1,12 @@
+{
+"name": "ustaz-alellah-mahdi-media",
+"version": "1.0.0",
+"description": "Ustaz Alellah Mahdi Media Website",
+"main": "server.js",
+"scripts": {
+"start": "node server.js"
+},
+"dependencies": {
+"express": "^4.21.2"
+}
+}
