@@ -3,70 +3,133 @@
 <html lang="am">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#063d2c">
 <title>ኡስታዝ አለላህ መህዲ | ሚድያ</title>
 
 <style>
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html,body{width:100%;height:100%;margin:0}
 body{
- margin:0;
  font-family:Arial,sans-serif;
- background:#f3f5ef;
+ background:#063d2c;
  color:#173b2d;
+ overflow:hidden;
 }
+
 header{
+ height:94px;
+ flex:0 0 94px;
  background:#063d2c;
  color:white;
  text-align:center;
- padding:22px 12px;
+ padding:15px 10px;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
 }
 header h1{
+ font-size:clamp(20px,5vw,27px);
  margin:0;
- font-size:25px;
 }
 header p{
  color:#e8c66d;
- margin:10px 0 0;
- font-size:18px;
+ margin:8px 0 0;
+ font-size:17px;
 }
+
 nav{
+ height:55px;
+ flex:0 0 55px;
  background:#0b4c37;
- padding:14px 8px;
- text-align:center;
- position:sticky;
- top:0;
- z-index:10;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ gap:clamp(18px,7vw,55px);
+ padding:0 8px;
+ z-index:5;
 }
-nav a{
- color:white;
- text-decoration:none;
- margin:0 12px;
- font-size:15px;
+nav button{
+ background:transparent;
+ color:#fff;
+ border:0;
+ padding:10px 7px;
+ margin:0;
+ font-size:16px;
+}
+
+#app{
+ height:calc(100dvh - 149px);
+ min-height:0;
+ overflow:hidden;
+}
+
+.view{
+ height:100%;
+ width:100%;
+ overflow-y:auto;
+ overscroll-behavior:contain;
+}
+.hidden{display:none!important}
+
+/* HOME PAGE */
+#homeView{
+ overflow:hidden;
+ display:flex;
+ flex-direction:column;
+ background:#063d2c;
 }
 .hero-image{
- width:100%;
- height:auto;
  display:block;
+ width:100%;
+ height:48%;
+ min-height:0;
+ object-fit:cover;
+ object-position:center 38%;
+ background:#063d2c;
 }
 .hero{
+ flex:1;
+ min-height:0;
  background:#063d2c;
- color:white;
- padding:25px 15px;
+ color:#fff;
+ padding:10px 16px 16px;
  text-align:center;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ gap:8px;
 }
 .hero h2{
  color:#e8c66d;
- line-height:1.7;
+ line-height:1.45;
+ font-size:clamp(19px,5vw,27px);
+ margin:0;
 }
 .hero p{
- line-height:1.8;
+ line-height:1.5;
+ font-size:clamp(14px,3.8vw,18px);
+ margin:2px 0 8px;
 }
+.primary-action{
+ background:#08784f;
+ color:#fff;
+ padding:13px 24px;
+ font-size:16px;
+ font-weight:bold;
+ border-radius:12px;
+}
+
+/* MEDIA AND ADMIN */
 .container{
  width:94%;
  max-width:850px;
- margin:22px auto;
+ margin:18px auto 30px;
+}
+.page-title{
+ color:#e8c66d;
+ margin:8px 0 16px;
 }
 .card,.post{
  background:white;
@@ -75,9 +138,7 @@ nav a{
  border-radius:14px;
  box-shadow:0 3px 12px #0001;
 }
-.post h3{
- color:#075438;
-}
+.post h3{color:#075438}
 .post img,.post video{
  width:100%;
  max-height:550px;
@@ -107,80 +168,94 @@ button{
  color:white;
  border:0;
  padding:11px 17px;
- border-radius:8px;
+ border-radius:9px;
  cursor:pointer;
  margin:4px;
  font-size:14px;
 }
 .danger{background:#a52d2d}
 .secondary{background:#777}
-.hidden{display:none}
 .comment{
  background:#f3f5ef;
  padding:10px;
  border-radius:8px;
  margin:7px 0;
 }
-footer{
- background:#063d2c;
- color:white;
- text-align:center;
- padding:25px;
- margin-top:30px;
+
+@media(max-height:650px){
+ header{height:78px;flex-basis:78px}
+ nav{height:49px;flex-basis:49px}
+ #app{height:calc(100dvh - 127px)}
+ .hero-image{height:43%}
+ .hero{gap:4px}
+ .hero p{margin:0 0 4px}
 }
 </style>
 </head>
 
 <body>
 
-<!-- ዋና ራስጌ -->
 <header>
 <h1>ኡስታዝ አለላህ መህዲ</h1>
 <p>ሚድያ | MEDIA</p>
 </header>
 
-<!-- ዋና ማውጫ: Telegram አልተካተተም -->
 <nav>
-<a href="#home">መነሻ</a>
-<a href="#posts">ልጥፎች</a>
-<a href="#admin">Admin</a>
+<button type="button" onclick="showView('home')">መነሻ</button>
+<button type="button" onclick="showView('media')">ሚድያ</button>
+<button type="button" onclick="openAdmin()">Admin</button>
 </nav>
 
-<!-- የመጀመሪያ መነሻ ምስል -->
-<section id="home">
+<div id="app">
+
+<!-- HOME PAGE -->
+<section id="homeView" class="view">
+
 <img class="hero-image"
 src="/hero.png"
 alt="ኡስታዝ አለላህ መህዲ">
 
 <div class="hero">
 <h2>እንኳን ወደ ሚድያችን በደህና መጡ</h2>
+
 <p>
 የኡስታዝ አለላህ መህዲ ትምህርቶችና ሚድያዎች
 </p>
-<a href="#posts">
-<button>ሚድያዎችን ይመልከቱ</button>
-</a>
+
+<button class="primary-action"
+type="button"
+onclick="showView('media')">
+ሚድያ ይመልከቱ
+</button>
 </div>
+
 </section>
 
+<!-- MEDIA PAGE -->
+<section id="mediaView" class="view hidden">
+<main class="container">
+<h2 class="page-title">📚 የሚድያ ልጥፎች</h2>
+<div id="postsList">በመጫን ላይ...</div>
+</main>
+</section>
+
+<!-- ADMIN PAGE -->
+<section id="adminView" class="view hidden">
 <main class="container">
 
-<!-- ልጥፎች -->
-<section id="posts">
-<h2>📚 የቅርብ ጊዜ ልጥፎች</h2>
-<div id="postsList">በመጫን ላይ...</div>
-</section>
-
-<!-- ADMIN DASHBOARD -->
-<section class="card" id="admin">
+<div class="card">
 <h2>🛡️ Admin Dashboard</h2>
 
 <div id="loginArea">
 <p>የአድሚን ኮድ ያስገቡ</p>
+
 <input type="password"
 id="adminCode"
-placeholder="Admin Code">
-<button onclick="adminLogin()">ግባ</button>
+placeholder="Admin Code"
+autocomplete="current-password">
+
+<button type="button" onclick="adminLogin()">ግባ</button>
+
 <p id="loginMessage"></p>
 </div>
 
@@ -195,7 +270,8 @@ placeholder="የልጥፉ ርዕስ">
 rows="5"
 placeholder="ጽሑፍ ያስገቡ"></textarea>
 
-<label>የሚድያ አይነት</label>
+<label for="mediaType">የሚድያ አይነት</label>
+
 <select id="mediaType">
 <option value="text">ጽሑፍ</option>
 <option value="image">ፎቶ</option>
@@ -208,48 +284,80 @@ placeholder="የፎቶ/ቪዲዮ URL">
 <input id="thumbnailUrl"
 placeholder="Thumbnail URL (ካለ)">
 
-<button onclick="createPost()">Publish</button>
+<button type="button" onclick="createPost()">Publish</button>
+
 <button class="secondary"
+type="button"
 onclick="adminLogout()">Logout</button>
 
 <p id="adminMessage"></p>
 
 <hr>
+
 <h3>የታተሙ ልጥፎች</h3>
 <div id="adminPosts"></div>
 
 </div>
+</div>
+</main>
 </section>
 
-</main>
-
-<footer>
-<h3>ኡስታዝ አለላህ መህዲ ሚድያ</h3>
-<p>© 2026 All Rights Reserved</p>
-</footer>
+</div>
 
 <script>
 const API="/api";
+
 let adminToken=sessionStorage.getItem("adminToken")||"";
 
 let visitorId=localStorage.getItem("visitorId");
 
 if(!visitorId){
- visitorId=(
-  window.crypto &&
-  crypto.randomUUID
- ) ? crypto.randomUUID() :
- "visitor-"+Date.now()+"-"+Math.random();
+ visitorId=(window.crypto&&crypto.randomUUID)
+ ?crypto.randomUUID()
+ :"visitor-"+Date.now()+"-"+Math.random();
 
  localStorage.setItem("visitorId",visitorId);
 }
 
-// ==================================
-// LOAD PUBLIC POSTS
-// ==================================
+/* PAGE SWITCHING */
+function showView(name){
+
+ document.getElementById("homeView")
+ .classList.toggle("hidden",name!=="home");
+
+ document.getElementById("mediaView")
+ .classList.toggle("hidden",name!=="media");
+
+ document.getElementById("adminView")
+ .classList.toggle("hidden",name!=="admin");
+
+ if(name==="media"){
+  loadPosts();
+ }
+
+ if(name==="admin"&&adminToken){
+  showAdmin();
+ }
+}
+
+function openAdmin(){
+
+ showView("admin");
+
+ if(!adminToken){
+  document.getElementById("loginArea")
+  .classList.remove("hidden");
+
+  document.getElementById("adminArea")
+  .classList.add("hidden");
+ }
+}
+
+/* LOAD PUBLIC POSTS */
 async function loadPosts(){
 
  const list=document.getElementById("postsList");
+ list.textContent="በመጫን ላይ...";
 
  try{
 
@@ -280,7 +388,7 @@ async function loadPosts(){
 
    article.append(title,content);
 
-   if(post.media_url && post.media_type==="image"){
+   if(post.media_url&&post.media_type==="image"){
 
     const img=document.createElement("img");
     img.src=post.media_url;
@@ -290,7 +398,7 @@ async function loadPosts(){
     article.appendChild(img);
    }
 
-   if(post.media_url && post.media_type==="video"){
+   if(post.media_url&&post.media_type==="video"){
 
     const video=document.createElement("video");
     video.src=post.media_url;
@@ -331,33 +439,28 @@ async function loadPosts(){
   list.textContent="ልጥፎችን መጫን አልተቻለም።";
 
  }
-
 }
 
-// ==================================
-// LIKE COUNT
-// ==================================
+/* LIKE COUNT */
 async function loadLikeCount(id,button){
 
  try{
 
   const r=await fetch(
-   `/api/posts/${encodeURIComponent(id)}/likes`
+   "/api/posts/"+encodeURIComponent(id)+"/likes"
   );
 
   if(!r.ok)throw new Error();
 
   const data=await r.json();
 
-  button.textContent=`❤️ Like (${data.count||0})`;
+  button.textContent="❤️ Like ("+(data.count||0)+")";
 
  }catch{}
 
 }
 
-// ==================================
-// ADD LIKE
-// ==================================
+/* ADD LIKE */
 async function addLike(id,button){
 
  button.disabled=true;
@@ -365,13 +468,11 @@ async function addLike(id,button){
  try{
 
   const r=await fetch(
-   `/api/posts/${encodeURIComponent(id)}/likes`,
+   "/api/posts/"+encodeURIComponent(id)+"/likes",
    {
     method:"POST",
     headers:{"Content-Type":"application/json"},
-    body:JSON.stringify({
-     visitor_id:visitorId
-    })
+    body:JSON.stringify({visitor_id:visitorId})
    }
   );
 
@@ -386,35 +487,26 @@ async function addLike(id,button){
  }
 
  button.disabled=false;
-
 }
 
-// ==================================
-// COMMENTS
-// ==================================
+/* COMMENTS */
 async function showComments(id){
 
  const area=document.getElementById("comments-"+id);
 
- area.innerHTML=`
- <hr>
- <h4>አስተያየቶች</h4>
- <div class="commentList">በመጫን ላይ...</div>
- <input class="visitorName"
- maxlength="80"
- placeholder="ስምዎ">
- <textarea class="visitorComment"
- maxlength="2000"
- placeholder="አስተያየትዎ"></textarea>
- <button class="sendComment">አስተያየት ላክ</button>
- `;
+ area.innerHTML=
+ '<hr><h4>አስተያየቶች</h4>'+
+ '<div class="commentList">በመጫን ላይ...</div>'+
+ '<input class="visitorName" maxlength="80" placeholder="ስምዎ">'+
+ '<textarea class="visitorComment" maxlength="2000" placeholder="አስተያየትዎ"></textarea>'+
+ '<button class="sendComment" type="button">አስተያየት ላክ</button>';
 
  const commentList=area.querySelector(".commentList");
 
  try{
 
   const r=await fetch(
-   `/api/posts/${encodeURIComponent(id)}/comments`
+   "/api/posts/"+encodeURIComponent(id)+"/comments"
   );
 
   if(!r.ok)throw new Error();
@@ -462,7 +554,7 @@ async function showComments(id){
   try{
 
    const r=await fetch(
-    `/api/posts/${encodeURIComponent(id)}/comments`,
+    "/api/posts/"+encodeURIComponent(id)+"/comments",
     {
      method:"POST",
      headers:{"Content-Type":"application/json"},
@@ -485,12 +577,9 @@ async function showComments(id){
   }
 
  };
-
 }
 
-// ==================================
-// ADMIN LOGIN
-// ==================================
+/* ADMIN LOGIN */
 async function adminLogin(){
 
  const code=document.getElementById("adminCode").value;
@@ -516,37 +605,37 @@ async function adminLogin(){
  }catch{
 
   document.getElementById("loginMessage").textContent=
-   "የአድሚን ኮድ ትክክል አይደለም።";
+  "የአድሚን ኮድ ትክክል አይደለም።";
 
  }
-
 }
 
 function showAdmin(){
 
- document.getElementById("loginArea").classList.add("hidden");
+ document.getElementById("loginArea")
+ .classList.add("hidden");
 
- document.getElementById("adminArea").classList.remove("hidden");
+ document.getElementById("adminArea")
+ .classList.remove("hidden");
 
  loadAdminPosts();
-
 }
 
 function adminLogout(){
 
  adminToken="";
-
  sessionStorage.removeItem("adminToken");
 
- document.getElementById("adminArea").classList.add("hidden");
+ document.getElementById("adminArea")
+ .classList.add("hidden");
 
- document.getElementById("loginArea").classList.remove("hidden");
+ document.getElementById("loginArea")
+ .classList.remove("hidden");
 
+ document.getElementById("adminCode").value="";
 }
 
-// ==================================
-// CREATE POST
-// ==================================
+/* CREATE POST */
 async function createPost(){
 
  const message=document.getElementById("adminMessage");
@@ -561,10 +650,8 @@ async function createPost(){
  };
 
  if(!post.title.trim()&&!post.content.trim()&&!post.media_url){
-
   message.textContent="የልጥፉን ይዘት ያስገቡ።";
   return;
-
  }
 
  try{
@@ -587,7 +674,6 @@ async function createPost(){
   document.getElementById("mediaUrl").value="";
   document.getElementById("thumbnailUrl").value="";
 
-  loadPosts();
   loadAdminPosts();
 
  }catch{
@@ -595,12 +681,9 @@ async function createPost(){
   message.textContent="ልጥፉን ማተም አልተቻለም።";
 
  }
-
 }
 
-// ==================================
-// ADMIN POSTS
-// ==================================
+/* ADMIN POSTS */
 async function loadAdminPosts(){
 
  const area=document.getElementById("adminPosts");
@@ -633,17 +716,18 @@ async function loadAdminPosts(){
 
   });
 
+  if(!posts.length){
+   area.textContent="ምንም ልጥፍ የለም።";
+  }
+
  }catch{
 
   area.textContent="ልጥፎችን መጫን አልተቻለም።";
 
  }
-
 }
 
-// ==================================
-// DELETE POST
-// ==================================
+/* DELETE POST */
 async function deletePost(id){
 
  if(!confirm("ይህን ልጥፍ ማጥፋት ይፈልጋሉ?"))return;
@@ -651,7 +735,7 @@ async function deletePost(id){
  try{
 
   const r=await fetch(
-   `/api/admin/posts/${encodeURIComponent(id)}`,
+   "/api/admin/posts/"+encodeURIComponent(id),
    {
     method:"DELETE",
     headers:{
@@ -662,7 +746,6 @@ async function deletePost(id){
 
   if(!r.ok)throw new Error();
 
-  loadPosts();
   loadAdminPosts();
 
  }catch{
@@ -670,17 +753,10 @@ async function deletePost(id){
   alert("ልጥፉን ማጥፋት አልተቻለም።");
 
  }
-
 }
 
-// ==================================
-// START WEBSITE
-// ==================================
-loadPosts();
-
-if(adminToken){
- showAdmin();
-}
+/* WHEN WEBSITE OPENS, SHOW HOME ONLY */
+showView("home");
 </script>
 
 </body>
